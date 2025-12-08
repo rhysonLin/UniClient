@@ -7,7 +7,7 @@ import (
     "strings"
 )
 
-// 这里单独复制一份 GetMachineID，跟主程序的逻辑一样，但这是一个独立的小工具，不依赖上级目录的代码
+
 func GetMachineID() (string, error) {
     cmd := exec.Command("wmic", "csproduct", "get", "uuid")
     var out bytes.Buffer
@@ -42,5 +42,5 @@ func main() {
     fmt.Println("按回车键退出程序...")
 
     var dummy string
-    fmt.Scanln(&dummy) // 等待用户按回车
+    fmt.Scanln(&dummy) 
 }

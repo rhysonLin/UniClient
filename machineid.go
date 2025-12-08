@@ -7,7 +7,7 @@ import (
     "strings"
 )
 
-// GetMachineID 调用 wmic 获取 Windows 机器 UUID
+
 func GetMachineID() (string, error) {
     cmd := exec.Command("wmic", "csproduct", "get", "uuid")
     var out bytes.Buffer
@@ -17,7 +17,7 @@ func GetMachineID() (string, error) {
         return "", fmt.Errorf("run wmic error: %w", err)
     }
 
-    // 解析输出，通常第一行是 "UUID"，第二行是实际值
+
     lines := strings.Split(out.String(), "\n")
     if len(lines) < 2 {
         return "", fmt.Errorf("unexpected wmic output: %q", out.String())
