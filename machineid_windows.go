@@ -1,3 +1,5 @@
+//go:build windows
+
 package main
 
 import (
@@ -7,7 +9,7 @@ import (
     "strings"
 )
 
-
+// Windows: 用 wmic 拿 UUID
 func GetMachineID() (string, error) {
     cmd := exec.Command("wmic", "csproduct", "get", "uuid")
     var out bytes.Buffer
@@ -16,7 +18,6 @@ func GetMachineID() (string, error) {
     if err := cmd.Run(); err != nil {
         return "", fmt.Errorf("run wmic error: %w", err)
     }
-
 
     lines := strings.Split(out.String(), "\n")
     if len(lines) < 2 {
