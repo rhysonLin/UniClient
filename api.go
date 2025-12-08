@@ -6,9 +6,9 @@ import (
     "net/http"
 )
 
-const apiURL = "https://example.com/your-api" // TODO: 替换为你的真实接口地址
+const apiURL = "https://example.com/your-api" 
+// 待替换接口
 
-// CallAPI 调用后端接口，返回响应内容
 func CallAPI() (string, error) {
     resp, err := http.Get(apiURL)
     if err != nil {
